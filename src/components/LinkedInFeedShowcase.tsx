@@ -1,25 +1,29 @@
 import { useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight, ExternalLink, ArrowRight } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { STATIC_LINKEDIN_POSTS } from '../data/staticFallback';
 import type { LinkedInPost } from '../types/domain';
 
 export function LinkedInFeedShowcase() {
   const { language, navigate, t } = useApp();
-  const [posts, setPosts] = useState<LinkedInPost[]>([]);
+  const [posts, setPosts] = useState<LinkedInPost[]>(STATIC_LINKEDIN_POSTS);
   const [activeIndex, setActiveIndex] = useState(0);
   const [imgError, setImgError] = useState<Record<number, boolean>>({});
 
   useEffect(() => {
     let cancelled = false;
     fetch('/api/posts')
-      .then((res) => res.json())
-      .then((data: { posts?: LinkedInPost[] }) => {
-        if (!cancelled && Array.isArray(data.posts)) {
+      .then(async (res) => {
+        if (!res.ok || !res.headers.get('content-type')?.includes('application/json')) {
+          return;
+        }
+        const data = (await res.json()) as { posts?: LinkedInPost[] };
+        if (!cancelled && Array.isArray(data.posts) && data.posts.length > 0) {
           setPosts(data.posts);
         }
       })
       .catch(() => {
-        // fail gracefully
+        // Keep static fallback posts when hosted on static GitHub Pages
       });
     return () => {
       cancelled = true;

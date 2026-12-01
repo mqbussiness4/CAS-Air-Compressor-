@@ -17,6 +17,7 @@ import {
   formatKsaTelUri,
   sanitizeKsaWhatsAppNumber,
 } from '../data/ksaLocations';
+import { queryStaticTechnicians } from '../data/staticFallback';
 import type { GooglePlaceWorkshop, Technician } from '../types/domain';
 
 type SourceFilter = 'all' | 'linkedin' | 'google';
@@ -70,11 +71,22 @@ export function TechniciansPage() {
         fetch(`/api/places/search?${placesParams.toString()}`),
       ]);
 
-      if (techRes.ok) {
+      const techIsJson = techRes.headers.get('content-type')?.includes('application/json');
+      if (techRes.ok && techIsJson) {
         const techData = (await techRes.json()) as { technicians?: Technician[] };
         setTechnicians(techData.technicians || []);
+      } else {
+        setTechnicians(
+          queryStaticTechnicians({
+            lat: coords.lat,
+            lng: coords.lng,
+            brand: brandFilter || undefined,
+            emergencyOnly,
+          })
+        );
       }
 
+      const placesIsJson = placesRes.headers.get('content-type')?.includes('application/json');
       if (placesRes.status === 429) {
         setQuotaExceeded(true);
         setPlaces([]);
@@ -82,6 +94,13 @@ export function TechniciansPage() {
           language === 'ar'
             ? 'تم بلوغ حد استخدام Google Places. يتم عرض المهندسين الموثقين عبر لينكدإن أدناه.'
             : 'Google Places daily quota reached. Displaying LinkedIn-verified specialists below.'
+        );
+      } else if (!placesIsJson) {
+        setPlaces([]);
+        setPlacesNote(
+          language === 'ar'
+            ? 'يتم عرض دليل المهندسين السعوديين الموثقين عبر لينكدإن في وضع الاستضافة الساكنة.'
+            : 'Displaying LinkedIn-verified KSA specialists on static hosting (live Google Places queries require the Node backend).'
         );
       } else {
         const placesData = (await placesRes.json()) as {
@@ -115,6 +134,14 @@ export function TechniciansPage() {
         }
       }
     } catch {
+      setTechnicians(
+        queryStaticTechnicians({
+          lat: coords.lat,
+          lng: coords.lng,
+          brand: brandFilter || undefined,
+          emergencyOnly,
+        })
+      );
       setPlaces([]);
     } finally {
       setLoading(false);

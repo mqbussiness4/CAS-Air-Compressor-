@@ -8,7 +8,7 @@ interface SeoHeadProps {
   jsonLd?: Record<string, unknown>;
 }
 
-const CUSTOM_DOMAIN = 'https://najdair.sa';
+const CUSTOM_DOMAIN = 'https://compairsol.com';
 
 export function SeoHead({
   title,

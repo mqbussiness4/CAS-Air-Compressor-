@@ -31,6 +31,17 @@
   </head>
   <body class="bg-[#F8FAFC] text-slate-900 antialiased selection:bg-sky-600 selection:text-white">
     <div id="root"></div>
+    <script>
+      (function () {
+        try {
+          var redirect = sessionStorage.getItem('najdair_spa_redirect');
+          if (redirect && redirect.charAt(0) === '/') {
+            sessionStorage.removeItem('najdair_spa_redirect');
+            window.history.replaceState(null, '', redirect);
+          }
+        } catch (e) {}
+      })();
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

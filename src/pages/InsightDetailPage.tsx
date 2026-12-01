@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight, ExternalLink } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { SeoHead } from '../components/SeoHead';
+import { STATIC_LINKEDIN_POSTS } from '../data/staticFallback';
 import type { LinkedInPost } from '../types/domain';
 
 interface InsightDetailPageProps {
@@ -23,6 +24,15 @@ export function InsightDetailPage({ slug }: InsightDetailPageProps) {
     if (slug) {
       fetch(`/api/posts/${encodeURIComponent(slug)}`)
         .then(async (res) => {
+          const isJson = res.headers.get('content-type')?.includes('application/json');
+          if (!isJson) {
+            const fallback = STATIC_LINKEDIN_POSTS.find((p) => p.slug === slug) || null;
+            if (!cancelled) {
+              setPost(fallback);
+              setNotFound(!fallback);
+            }
+            return;
+          }
           if (!res.ok) {
             if (!cancelled) setNotFound(true);
             return;
@@ -31,18 +41,29 @@ export function InsightDetailPage({ slug }: InsightDetailPageProps) {
           if (!cancelled && data.post) setPost(data.post);
         })
         .catch(() => {
-          if (!cancelled) setNotFound(true);
+          const fallback = STATIC_LINKEDIN_POSTS.find((p) => p.slug === slug) || null;
+          if (!cancelled) {
+            setPost(fallback);
+            setNotFound(!fallback);
+          }
         })
         .finally(() => {
           if (!cancelled) setLoading(false);
         });
     } else {
       fetch('/api/posts')
-        .then((res) => res.json())
-        .then((data: { posts?: LinkedInPost[] }) => {
-          if (!cancelled) setPosts(data.posts || []);
+        .then(async (res) => {
+          const isJson = res.headers.get('content-type')?.includes('application/json');
+          if (!res.ok || !isJson) {
+            if (!cancelled) setPosts(STATIC_LINKEDIN_POSTS);
+            return;
+          }
+          const data = (await res.json()) as { posts?: LinkedInPost[] };
+          if (!cancelled) setPosts(data.posts || STATIC_LINKEDIN_POSTS);
         })
-        .catch(() => {})
+        .catch(() => {
+          if (!cancelled) setPosts(STATIC_LINKEDIN_POSTS);
+        })
         .finally(() => {
           if (!cancelled) setLoading(false);
         });
@@ -93,11 +114,11 @@ export function InsightDetailPage({ slug }: InsightDetailPageProps) {
             headline: post.title_en,
             description: post.excerpt_en,
             datePublished: post.published_at,
-            mainEntityOfPage: `https://najdair.sa/insights/${post.slug}`,
+            mainEntityOfPage: `https://compairsol.com/insights/${post.slug}`,
             publisher: {
               '@type': 'Organization',
               name: 'NajdAir Industrial',
-              url: 'https://najdair.sa',
+              url: 'https://compairsol.com',
             },
             sameAs: post.linkedin_url,
           }}
