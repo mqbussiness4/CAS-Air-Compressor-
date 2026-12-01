@@ -1,0 +1,126 @@
+export const TRANSLATIONS = {
+  en: {
+    brand: 'NajdAir Industrial',
+    nav: {
+      compressors: 'Compressors',
+      calculators: 'Calculators',
+      technicians: 'Technicians',
+      insights: 'Insights',
+      admin: 'Admin',
+      findService: 'Find Service',
+    },
+    controls: {
+      metric: 'Metric (Bar · m³/min · kW)',
+      imperial: 'Imperial (PSI · CFM · HP)',
+      currency: 'SAR Tariff Basis',
+      linkedinFeed: 'LinkedIn Company Feed',
+      viewOnLinkedIn: 'View on LinkedIn',
+      readArticle: 'Read Brief',
+    },
+    hero: {
+      eyebrow: 'Saudi Arabia Compressed Air Engineering & Field Network',
+      title: 'High-ambient compressed air systems built for 55°C Saudi industry.',
+      subtitle:
+        'Specify tropicalized air compressors, calculate air-leakage waste in Saudi Riyals, and dispatch verified workshops or LinkedIn-certified engineers across Riyadh, Jubail, Dammam, Jeddah, and NEOM.',
+      ctaPrimary: 'Locate KSA Service',
+      ctaSecondary: 'Explore Compressor Catalog',
+    },
+    metrics: {
+      ambientLabel: 'Thermal Rating',
+      ambientVal: '50°C – 55°C',
+      ambientSub: 'Continuous desert duty',
+      tariffLabel: 'Industrial Tariff',
+      tariffVal: '0.18 SAR/kWh',
+      tariffSub: 'SEC baseline audit rate',
+      purityLabel: 'Purity Standard',
+      purityVal: 'ISO Class 0',
+      puritySub: 'Pharma, food & instrument air',
+      coverageLabel: 'KSA Industrial Hubs',
+      coverageVal: '5 Corridors',
+      coverageSub: 'Riyadh · Eastern · West · NEOM · Qassim',
+    },
+    home: {
+      catalogTitle: '01. All-Type Compressor & Air Treatment Systems',
+      catalogSub:
+        'From VSD rotary screw skids to API 672 centrifugal plant air and -70°C desiccant dryers.',
+      viewAllCatalog: 'Open Full Technical Catalog',
+      calcTitle: '02. Saudi Compressed Air Efficiency Calculators',
+      calcSub:
+        'Quantify pipe pressure drop, ultrasonic air leakage cost in SAR, and kW savings before procuring equipment.',
+      openCalculators: 'Launch Engineering Calculators',
+      techTitle: '03. Hybrid KSA Service Directory',
+      techSub:
+        'Live Google Places workshop discovery combined with independent LinkedIn-verified compressed air specialists.',
+      openDirectory: 'Search Technicians Near Me',
+      registerTech: 'Join as a Technician',
+    },
+    footer: {
+      copy: 'NajdAir Industrial Systems · Kingdom of Saudi Arabia',
+      sitemap: 'XML Sitemap',
+      register: 'Technician Registration',
+      admin: 'Publisher Console',
+    },
+  },
+  ar: {
+    brand: 'نجد للهواء الصناعي',
+    nav: {
+      compressors: 'الضواغط',
+      calculators: 'الحاسبات',
+      technicians: 'الفنيون',
+      insights: 'المقالات',
+      admin: 'الإدارة',
+      findService: 'طلب صيانة',
+    },
+    controls: {
+      metric: 'متري (بار · م³/د · ك.و)',
+      imperial: 'إمبراطوري (PSI · CFM · حصان)',
+      currency: 'التسعيرة بالريال السعودي',
+      linkedinFeed: 'آخر منشورات لينكدإن',
+      viewOnLinkedIn: 'عرض في لينكدإن',
+      readArticle: 'اقرأ الملخص',
+    },
+    hero: {
+      eyebrow: 'منظومة الهندسة والصيانة للهواء المضغوط في المملكة العربية السعودية',
+      title: 'أنظمة هواء مضغوط مصممة لتحمل حرارة ٥٥ درجة مئوية في مصانع المملكة.',
+      subtitle:
+        'استعرض مواصفات الضواغط الصناعية، احسب تكلفة تسربات الهواء بالريال السعودي، وتواصل مباشرة مع الورش المعتمدة ومهندسي الصيانة الموثقين في الرياض والجبيل والدمام وجدة ونيوم.',
+      ctaPrimary: 'ابحث عن فني صيانة',
+      ctaSecondary: 'تصفح كتالوج الضواغط',
+    },
+    metrics: {
+      ambientLabel: 'التحمل الحراري',
+      ambientVal: '٥٠°م – ٥٥°م',
+      ambientSub: 'تشغيل مستمر في الأجواء الحارة',
+      tariffLabel: 'التعرفة الصناعية',
+      tariffVal: '٠.١٨ ريال/ك.و.س',
+      tariffSub: 'مرجع تدقيق الطاقة السعودي',
+      purityLabel: 'معيار النقاء',
+      purityVal: 'ISO Class 0',
+      puritySub: 'للدواء والأغذية والبتروكيماويات',
+      coverageLabel: 'المدن الصناعية',
+      coverageVal: '٥ قطاعات',
+      coverageSub: 'الرياض · الشرقية · الغربية · نيوم · القصيم',
+    },
+    home: {
+      catalogTitle: '٠١. كتالوج الضواغط ومعالجة الهواء الشامل',
+      catalogSub:
+        'من الضواغط اللولبية متغيرة السرعة VSD إلى الضواغط الطاردة المركزية ومجففات الامتزاز.',
+      viewAllCatalog: 'فتح الكتالوج الهندسي الكامل',
+      calcTitle: '٠٢. حاسبات كفاءة الهواء المضغوط بالريال السعودي',
+      calcSub:
+        'احسب هبوط الضغط في الأنابيب، وخسائر تسربات الهواء السنوية بالريال، ووفورات خفض الضغط.',
+      openCalculators: 'تشغيل الحاسبات الهندسية',
+      techTitle: '٠٣. دليل مراكز الصيانة والمهندسين المعتمدين',
+      techSub:
+        'بحث حي عن الورش عبر خرائط جوجل مع دليل مباشر للمهندسين المستقلين الموثقين عبر لينكدإن.',
+      openDirectory: 'البحث عن أقرب فني',
+      registerTech: 'سجل كفني صيانة',
+    },
+    footer: {
+      copy: 'منظومة نجد للهواء الصناعي · المملكة العربية السعودية',
+      sitemap: 'خريطة الموقع XML',
+      register: 'تسجيل الفنيين',
+      admin: 'لوحة النشر',
+    },
+  },
+} as const;

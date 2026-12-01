@@ -1,0 +1,6 @@
+{
+  "name": "NajdAir Industrial — Saudi Compressed Air Systems & Service Network",
+  "description": "B2B industrial compressed air catalog, SAR engineering efficiency calculators, hybrid KSA service technician locator, and SEO insights platform for Saudi Arabia.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
